@@ -1,0 +1,206 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>For Shifa ❤️</title>
+
+<style>
+body {
+  margin: 0;
+  font-family: 'Poppins', sans-serif;
+  background: linear-gradient(-45deg, #ff758c, #ff7eb3, #fad0c4, #ff9a9e);
+  background-size: 400% 400%;
+  animation: gradient 10s ease infinite;
+  color: white;
+  text-align: center;
+  overflow-x: hidden;
+}
+
+@keyframes gradient {
+  0% { background-position: 0% }
+  50% { background-position: 100% }
+  100% { background-position: 0% }
+}
+
+/* Floating hearts */
+.heart {
+  position: fixed;
+  bottom: -10px;
+  animation: float 6s linear infinite;
+}
+@keyframes float {
+  to { transform: translateY(-100vh); opacity: 0; }
+}
+
+/* Container */
+.container {
+  padding: 60px 20px;
+}
+
+h1 {
+  font-size: 3.5em;
+  text-shadow: 0 0 20px rgba(255,255,255,0.6);
+}
+
+/* Glass cards */
+.section {
+  background: rgba(255,255,255,0.15);
+  margin: 30px auto;
+  padding: 25px;
+  border-radius: 20px;
+  width: 80%;
+  backdrop-filter: blur(12px);
+  box-shadow: 0 10px 30px rgba(0,0,0,0.2);
+  opacity: 0;
+  transform: translateY(40px);
+  transition: 1s;
+}
+.section.show {
+  opacity: 1;
+  transform: translateY(0);
+}
+
+/* Buttons */
+button {
+  background: white;
+  color: #ff4d6d;
+  border: none;
+  padding: 12px 25px;
+  border-radius: 30px;
+  cursor: pointer;
+  font-size: 16px;
+  transition: 0.3s;
+}
+button:hover {
+  transform: scale(1.1);
+}
+
+/* Typing text */
+#typing {
+  font-size: 22px;
+  min-height: 40px;
+}
+
+/* Gallery */
+.gallery img {
+  width: 200px;
+  margin: 10px;
+  border-radius: 15px;
+  transition: 0.3s;
+}
+.gallery img:hover {
+  transform: scale(1.1);
+}
+
+/* Hidden */
+.hidden {
+  display: none;
+  margin-top: 20px;
+}
+
+</style>
+</head>
+
+<body>
+
+<div class="container">
+
+<h1>For Shifa ❤️</h1>
+<p id="typing"></p>
+
+<div class="section">
+  <h2>Why I Love You</h2>
+  <p>
+  You make my world brighter without even trying.<br>
+  Your smile is my peace.<br>
+  Being with you feels like home.
+  </p>
+</div>
+
+<div class="section">
+  <h2>Our Memories 📸</h2>
+  <div class="gallery">
+    <img src="pic1.jpeg">
+    <img src="pic2.jpeg">
+    <img src="pic4.jpeg">
+  </div>
+</div>
+
+<div class="section">
+  <h2>A Letter To You</h2>
+  <p>
+  Shifa,<br><br>
+  You came into my life and changed everything.<br>
+  You made ordinary days feel special.<br><br>
+  I don’t just love you for who you are,<br>
+  but for how I feel when I’m with you.<br><br>
+  You are my happiness, my peace, my everything.<br><br>
+  I LOVE YOU SOOOOOO MUCH ❤️
+  </p>
+</div>
+
+<div class="section">
+  <h2>Unlock My Heart 🔐</h2>
+  <button onclick="unlock()">Click to Unlock</button>
+  <div class="hidden" id="secret">
+     YOU ARE MINE FOREVER💖
+  </div>
+</div>
+
+<button onclick="playMusic()">🎵 Play Our Song</button>
+
+</div>
+
+<audio id="music" loop>
+  <source src="song.mp3" type="audio/mpeg">
+</audio>
+
+<script>
+
+/* Typing effect */
+const text = "You are the best thing that ever happened to me...";
+let i = 0;
+function type() {
+  if (i < text.length) {
+    document.getElementById("typing").innerHTML += text.charAt(i);
+    i++;
+    setTimeout(type, 50);
+  }
+}
+type();
+
+/* Scroll reveal */
+const sections = document.querySelectorAll('.section');
+window.addEventListener('scroll', () => {
+  sections.forEach(sec => {
+    if (sec.getBoundingClientRect().top < window.innerHeight - 100) {
+      sec.classList.add('show');
+    }
+  });
+});
+
+/* Unlock */
+function unlock() {
+  document.getElementById("secret").style.display = "block";
+}
+
+/* Music */
+function playMusic() {
+  document.getElementById("music").play();
+}
+
+/* Hearts */
+setInterval(() => {
+  let heart = document.createElement("div");
+  heart.className = "heart";
+  heart.innerHTML = "❤️";
+  heart.style.left = Math.random() * 100 + "vw";
+  heart.style.fontSize = (Math.random() * 20 + 10) + "px";
+  document.body.appendChild(heart);
+  setTimeout(() => heart.remove(), 6000);
+}, 250);
+
+</script>
+
+</body>
+</html>
